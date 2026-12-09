@@ -11,6 +11,7 @@ from cassandra import ConsistencyLevel
 from cassandra.cluster import Cluster
 from cassandra.concurrent import execute_concurrent_with_args
 from cassandra.query import _clean_column_name, tuple_factory, BatchStatement
+from cassandra.auth import PlainTextAuthProvider
 
 import engine
 from util.common import log_timing
@@ -105,7 +106,9 @@ def _init():
             engine.app.config['CASSANDRA_CONTACT_POINTS'],
             control_connection_timeout=engine.app.config['CASSANDRA_CONNECT_TIMEOUT'],
             compression=True,
-            protocol_version=4)
+            protocol_version=4,
+            auth_provider=PlainTextAuthProvider(username=engine.app.config['CASSANDRA_USERNAME'],
+                                                password=engine.app.config['CASSANDRA_PASSWORD']))
     SessionManager.create_pool(cluster,
                                engine.app.config['CASSANDRA_KEYSPACE'],
                                consistency_level=consistency,
