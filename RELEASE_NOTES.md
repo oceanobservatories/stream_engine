@@ -1,5 +1,11 @@
 # Stream Engine
 
+# Release 1.20.23 2026-12-17
+
+Issue #16361 - Support Cassandra authentication
+
+Issue #16324 - Improve colocated stream resolution
+
 # Release 1.20.22 2026-11-04
 
 Issue #16348 - Declination Error for Cabled ADCPs
